@@ -1,0 +1,171 @@
+/*@import url('https://fonts.googleapis.com/css2?family=Krona+One&display=swa');*/ /*se puede elinar por que el anterior ya lo tiene*/
+@import url('https://fonts.googleapis.com/css2?family=Krona+One&family=Montserrat:ital,wght@0,100..900;1,100..900&display=swap');
+
+/*declariacion de variables se usa cuando se repire una misms instruccion*/
+:root{
+    --color-primario: #5F5D9C;
+    --color-secundario: #6196A6;
+    --color-terciario: #A4CE95;
+    --color-unitario: #272727;
+
+    --fuente-Montserrat:'Montserrat', sans serif;
+    --fuente-krona:'Krona One', sans serif;
+}
+
+*{
+    padding: 0; /* se usa para cuadrar las box o cajas es hacer un reset*/
+    margin: 0;
+
+/* BOX ZISE
+width + padding + border = actual width of an element
+height + padding + border = actual height of an element */    
+}
+body{
+    /*background-color: black; */
+    background-color: var(--color-primario); /*usar de la manera hexadecimal */
+    /*color: white; */
+    color: var(--color-secundario);  
+    /*height: 100vh;*/ /* quiere decir viewport y higt de alto */
+    box-sizing:border-box; /*box-sizing es responsable de cómo se calculan el ancho y el alto totales de un elemento.*/
+}
+
+.header {
+   
+    padding:2% 0% 0% 15% ;
+}
+
+.header__menu {
+    display: flex; /*uno al lado del otro o uno debajo del otro, de forma automática y ordenada*/
+    gap: 80px;
+}
+
+.header__menu__link {
+    font-family: var(--fuente-Montserrat);
+    /*font-size: 1.5rem; se van a pasar a (rem) son unidades de medidas relativas*/
+    font-size: 1.5rem;/*24/16=1.5 rem */
+    font-weight: 600;
+    color: var(--color-terceario);
+    text-decoration: none;
+    
+}
+.titulo-nombre{
+    color:#ff1a75;
+}
+
+.Presentacion{
+    display: flex; /*deja todo en linea vertical */
+    align-items: center; /* centra */
+    /*margin: 10% 15%;*/
+    padding: 5% 15%; /*aplica un 7% de espacio en la parte superior e inferior del elemento. y 15% de espacio a la izquierda y derecha del elemento.*/
+    justify-content:space-between ;
+  
+
+}
+
+.Presentacion_contenido {
+    /*width: 615px; */
+    width: 50%; 
+    display: flex;
+    flex-direction: column;
+    /*gap:40px; se usa para establecer el espacio entre elementos dentro de un contenedor que utiliza un layout de tipo flex o grid.*/
+    gap:2.5rem;
+}
+
+.Presentacion__contenido__titulo{
+    /*font-size: 36px;*/
+    font-size: 2.25rem;
+    font-family: var(--fuente-krona);
+    
+}
+
+.titulo-destaque{
+    color:var(--color-terciario); /*al colocar la etiqueta del color siepre se debe de comenzar con un punto */
+}
+
+.resentacion__contenido__text{
+    font-size:1.5rem;
+    font-family: var(--fuente-Montserrat);
+}
+.Presentacion__enlaces {
+    display: flex; /*activa el modelo de diseño flexbox */
+    justify-content: space-between;/*distribuye los elementos dejando el máximo espacio posible entre ellos*/
+    flex-direction: column; /*poner los botones en columnas*/
+    align-items: center; /*centrarlos*/
+    gap: 2rem; /*crear espcio entre botones*/
+    
+}
+.Presentacion__enlaces__subtitulos { 
+    font-family: var(--fuente-krona);
+    font-size: 1.5rem;
+    font-weight: 400;
+
+}
+.Presentacion__enlaces__link {
+    width:50%;
+    /*background-color:#22D4FD;*/
+    text-align: center; /* para centrar los botones*/
+    padding:21.5px 0;
+    border-radius: 8px;
+    font-family: var(--fuente-Montserrat);
+    font-size: 1.5rem;
+    font-weight: 600;
+    text-decoration: none; /*ponerle decoracion */
+    color: var(--color-secundario); /* color de las letras del boton*/
+    border: 2px solid var(--color-terciario); /*crear el borde del boton dar el tamaño y el color*/
+    display: flex; /* para alinearlos todos en linea*/
+    justify-content: center; /* para centrarlos en forma horizontal */
+    gap:10px ; /* dar la distancia entre el logo y al texto*/
+        
+}
+.Presentacion__enlaces__link:hover{
+    background-color: var(--color-unitario); /*para cambiar el color de los botos cuando se toque el boton*/
+}
+
+.footer {
+    background-color: var(--color-terciario); 
+    padding: 24px; /*tamaño de la caja*/
+    color: var(--color-primario);
+    text-align: center; /* para centrar horizontalmente el contenido de texto dentro de un contenedor*/
+    font-family: var(--fuente-Montserrat);
+    font-size:1.5rem;
+    font-weight: 400;
+}
+
+.presentacion__contenido__texto {
+    text-decoration: none;
+    color: var(--color-terciario); 
+    margin: 30px;
+    width: 400%;
+
+}
+
+.foto__perfil {
+  width: 300px; /* o el tamaño que desees */
+  border-radius: 10px; /* opcional: para bordes redondeados */
+  margin: 0;
+  
+}
+
+.presentacion__contenedor {
+  display: flex;
+  align-items: flex-start;
+  gap: 0px; /* Ajusta este valor para más o menos espacio */
+}
+
+@media(max-width:1200px){ /*se pone el tamaño que que desee que  comience a cambiar en este caso menos de los 12oopx */
+        .header {
+            padding: 10%;
+        }
+        .header__menu {
+            justify-content: center;
+        }
+        .Presentacion {
+            flex-direction: column-reverse;
+            padding: 5%;
+        }
+
+        .Presentacion_contenido{
+            width: auto; /* Se adapta al  elemento padre */
+        }
+
+}
